@@ -1221,7 +1221,7 @@
               type="button"
               aria-expanded="false"
               aria-controls="gift-accordion-panel"
-              class="mt-6 inline-flex items-center justify-center gap-3 min-h-[48px] px-7 py-3 border border-gold/65 text-ink font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.22em] transition-colors duration-500 ease-editorial hover:bg-navy hover:text-cream hover:border-navy"
+              class="mt-4 inline-flex items-center justify-center gap-3 min-h-[48px] px-7 py-3 border border-gold/65 text-ink font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.22em] transition-colors duration-500 ease-editorial hover:bg-navy hover:text-cream hover:border-navy"
             >
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="20 12 20 22 4 22 4 12"></polyline>
@@ -1237,7 +1237,7 @@
             </button>
           </div>
 
-          <div id="gift-accordion-panel" class="accordion-panel mt-5 text-left" data-open="false" aria-hidden="true">
+          <div id="gift-accordion-panel" class="accordion-panel mt-4 text-left" data-open="false" aria-hidden="true">
             <div class="accordion-inner">
               <div id="gift-accounts-list" class="divide-y divide-gold/30 border-y border-gold/30">
                 <!-- Populated from CONFIG.gifts -->
@@ -1246,8 +1246,8 @@
           </div>
 
           <!-- Compact Colophon Footer -->
-          <footer class="mt-8 pt-6 border-t border-gold/25">
-            <div class="flex items-center justify-center gap-3 text-gold mb-3" aria-hidden="true">
+          <footer class="mt-5 pt-4 border-t border-gold/25">
+            <div class="flex items-center justify-center gap-3 text-gold mb-2" aria-hidden="true">
               <span class="h-px w-8 bg-gold/40"></span>
               <svg class="w-4 h-5" viewBox="0 0 40 52" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round">
                 <path d="M20 3 C25 14, 34 24, 36 39 L4 39 C6 24, 15 14, 20 3 Z"/>
@@ -1256,8 +1256,8 @@
               </svg>
               <span class="h-px w-8 bg-gold/40"></span>
             </div>
-            <p data-bind="monogram" class="font-script text-4xl text-royal leading-none">S &amp; B</p>
-            <p class="mt-3 font-serif italic text-lg text-ink leading-snug">
+            <p data-bind="monogram" class="font-script text-3xl text-royal leading-none">S &amp; B</p>
+            <p class="mt-2 font-serif italic text-base text-ink leading-snug">
               Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberi doa restu.
             </p>
             <p data-bind="couple-short" class="mt-3 font-sans text-[10px] uppercase tracking-[0.24em] text-slate">
@@ -1280,10 +1280,10 @@
     type="button"
     inert
     data-visible="false"
+    data-surface="light"
     aria-label="Putar atau jeda musik latar"
     aria-pressed="false"
-    style="background-color: rgba(20, 43, 84, 0.9);"
-    class="post-cover-ui fixed top-5 right-5 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-gold/60 text-cream backdrop-blur-md transition-colors duration-500 hover:bg-navy-deep hover:border-gold-bright"
+    class="floating-audio-btn post-cover-ui fixed top-5 right-5 z-30 flex h-11 w-11 items-center justify-center rounded-full"
   >
     <svg id="audio-disc-icon" class="hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="9"></circle>
@@ -1296,13 +1296,13 @@
     </svg>
   </button>
 
-  <div class="floating-nav-dock post-cover-ui fixed bottom-4 left-0 right-0 lg:left-[min(60%,calc(100vw-420px))] z-30 flex justify-center px-3 pointer-events-none" inert data-visible="false" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
-    <nav aria-label="Navigasi Undangan" style="background-color: rgba(14, 31, 61, 0.94);" class="pointer-events-auto inline-flex items-center gap-0.5 sm:gap-1 rounded-full border border-gold/50 px-3 py-1 text-cream backdrop-blur-md">
-      <a href="#mempelai" data-nav-target="mempelai" class="nav-pill inline-flex items-center min-h-[44px] px-2.5 sm:px-3 font-sans text-[10px] uppercase tracking-[0.15em] text-mist-light transition-colors duration-500 hover:text-cream border-b border-transparent">Mempelai</a>
-      <a href="#acara" data-nav-target="acara" class="nav-pill inline-flex items-center min-h-[44px] px-2.5 sm:px-3 font-sans text-[10px] uppercase tracking-[0.15em] text-mist-light transition-colors duration-500 hover:text-cream border-b border-transparent">Acara</a>
-      <a href="#galeri" data-nav-target="galeri" class="nav-pill inline-flex items-center min-h-[44px] px-2.5 sm:px-3 font-sans text-[10px] uppercase tracking-[0.15em] text-mist-light transition-colors duration-500 hover:text-cream border-b border-transparent">Galeri</a>
-      <a href="#rsvp" data-nav-target="rsvp" class="nav-pill inline-flex items-center min-h-[44px] px-2.5 sm:px-3 font-sans text-[10px] uppercase tracking-[0.15em] text-mist-light transition-colors duration-500 hover:text-cream border-b border-transparent">RSVP</a>
-      <a href="#hadiah" data-nav-target="hadiah" class="nav-pill inline-flex items-center min-h-[44px] px-2.5 sm:px-3 font-sans text-[10px] uppercase tracking-[0.15em] text-mist-light transition-colors duration-500 hover:text-cream border-b border-transparent">Hadiah</a>
+  <div class="floating-nav-dock post-cover-ui fixed bottom-3 left-0 right-0 lg:left-[min(60%,calc(100vw-420px))] z-30 flex justify-center px-3 pointer-events-none" inert data-visible="false" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+    <nav id="floating-nav" data-surface="light" aria-label="Navigasi Undangan" class="floating-nav pointer-events-auto inline-flex items-center gap-0.5 sm:gap-1 rounded-full px-2.5 py-0.5">
+      <a href="#mempelai" data-nav-target="mempelai" class="nav-pill inline-flex items-center min-h-[40px] px-2.5 sm:px-3 font-sans text-[9.5px] sm:text-[10px] uppercase tracking-[0.15em] transition-colors duration-400 border-b border-transparent">Mempelai</a>
+      <a href="#acara" data-nav-target="acara" class="nav-pill inline-flex items-center min-h-[40px] px-2.5 sm:px-3 font-sans text-[9.5px] sm:text-[10px] uppercase tracking-[0.15em] transition-colors duration-400 border-b border-transparent">Acara</a>
+      <a href="#galeri" data-nav-target="galeri" class="nav-pill inline-flex items-center min-h-[40px] px-2.5 sm:px-3 font-sans text-[9.5px] sm:text-[10px] uppercase tracking-[0.15em] transition-colors duration-400 border-b border-transparent">Galeri</a>
+      <a href="#rsvp" data-nav-target="rsvp" class="nav-pill inline-flex items-center min-h-[40px] px-2.5 sm:px-3 font-sans text-[9.5px] sm:text-[10px] uppercase tracking-[0.15em] transition-colors duration-400 border-b border-transparent">RSVP</a>
+      <a href="#hadiah" data-nav-target="hadiah" class="nav-pill inline-flex items-center min-h-[40px] px-2.5 sm:px-3 font-sans text-[9.5px] sm:text-[10px] uppercase tracking-[0.15em] transition-colors duration-400 border-b border-transparent">Hadiah</a>
     </nav>
   </div>
 
