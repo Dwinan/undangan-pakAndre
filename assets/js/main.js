@@ -95,7 +95,9 @@
 
     mainContentEl.removeAttribute('inert');
     mainContentEl.scrollTop = 0;
-    document.getElementById('hero-main').classList.add('slide-in-view');
+    const heroEl = document.getElementById('hero-main');
+    heroEl.classList.add('slide-in-view');
+    syncFloatingSurface(heroEl);
     postCoverEls.forEach((el) => {
       el.removeAttribute('inert');
       el.setAttribute('data-visible', 'true');
@@ -111,6 +113,8 @@
 
   // Active section tracking for floating bottom navigation (mapped across 10 snap slides)
   const navLinks = document.querySelectorAll('.nav-pill');
+  const floatingNav = document.getElementById('floating-nav');
+  const audioToggleBtn = document.getElementById('audio-toggle-btn');
   const slideToNavMap = {
     mempelai: 'mempelai',
     'mempelai-pria': 'mempelai',
@@ -124,13 +128,15 @@
   };
   const allSlides = Array.from(mainContentEl.querySelectorAll('.snap-slide'));
 
+  function syncFloatingSurface(slideEl) {
+    const surface = slideEl && slideEl.classList.contains('section-navy') ? 'dark' : 'light';
+    if (floatingNav) floatingNav.setAttribute('data-surface', surface);
+    if (audioToggleBtn) audioToggleBtn.setAttribute('data-surface', surface);
+  }
+
   function setActiveNav(activeId) {
     navLinks.forEach((link) => {
       const isActive = link.getAttribute('data-nav-target') === activeId;
-      link.classList.toggle('text-cream', isActive);
-      link.classList.toggle('border-gold-bright', isActive);
-      link.classList.toggle('text-mist-light', !isActive);
-      link.classList.toggle('border-transparent', !isActive);
       link.setAttribute('aria-current', isActive ? 'true' : 'false');
     });
   }
@@ -153,6 +159,7 @@
           if (entry.isIntersecting) {
             const mapped = slideToNavMap[entry.target.id] || '';
             setActiveNav(mapped);
+            syncFloatingSurface(entry.target);
           }
         });
       },
@@ -597,19 +604,20 @@
     giftAccountsList.innerHTML = '';
     CONFIG.gifts.forEach((gift) => {
       const row = document.createElement('div');
-      row.className = 'py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+      row.className = 'py-3 flex items-center justify-between gap-3';
 
       const info = document.createElement('div');
+      info.className = 'min-w-0';
       const bankEl = document.createElement('p');
       bankEl.className = 'font-sans text-[10px] uppercase tracking-[0.22em] text-gold-readable font-medium';
       bankEl.textContent = gift.bank;
 
       const numEl = document.createElement('p');
-      numEl.className = 'mt-0.5 font-serif text-2xl text-ink tabular-nums tracking-wide';
+      numEl.className = 'mt-0.5 font-serif text-xl sm:text-2xl text-ink tabular-nums tracking-wide leading-tight';
       numEl.textContent = gift.accountNumber;
 
       const holderEl = document.createElement('p');
-      holderEl.className = 'mt-0.5 font-sans text-xs text-slate';
+      holderEl.className = 'mt-0.5 font-sans text-[11px] text-slate truncate';
       holderEl.textContent = gift.accountHolder;
 
       info.appendChild(bankEl);
@@ -618,13 +626,13 @@
 
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
-      copyBtn.className = 'inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 border border-gold/55 text-ink font-sans text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 hover:bg-navy hover:text-cream hover:border-navy shrink-0';
+      copyBtn.className = 'inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-1.5 border border-gold/55 text-ink font-sans text-[10px] uppercase tracking-[0.16em] transition-colors duration-300 hover:bg-navy hover:text-cream hover:border-navy shrink-0';
       copyBtn.innerHTML = `
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect width="14" height="14" x="8" y="8" rx="1"></rect>
           <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
         </svg>
-        <span>Salin Nomor</span>
+        <span>Salin</span>
       `;
 
       copyBtn.addEventListener('click', async () => {
@@ -656,7 +664,7 @@
           labelSpan.textContent = 'Tersalin';
           showToast(`Nomor rekening ${gift.bank} tersalin`);
           setTimeout(() => {
-            labelSpan.textContent = 'Salin Nomor';
+            labelSpan.textContent = 'Salin';
           }, 2200);
         } else {
           showToast(`Silakan salin manual: ${cleanDigits}`);
