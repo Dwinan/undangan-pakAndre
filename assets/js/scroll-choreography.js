@@ -1,6 +1,7 @@
 /**
  * Scroll Choreography Module
  * - Ultra-thin top scroll progress indicator (scaleX)
+ * - Container-aware scroll tracking for CSS Scroll Snap (<main id="main-content">)
  * - Multi-layer GPU parallax (translate3d)
  * - Scroll-scrubbed editorial photo slow-zoom (scale 1.08 -> 1.0) & clip-path unmask
  * - Choreographed staggered reveals with fast-scroll anti-stuck guarantee
@@ -12,6 +13,7 @@
 
   function initScrollChoreography(options) {
     const atmosphere = options && options.atmosphere ? options.atmosphere : null;
+    const scrollEl = options && options.scrollContainer ? options.scrollContainer : null;
     const reducedMotionQuery = global.matchMedia('(prefers-reduced-motion: reduce)');
     let isReducedMotion = reducedMotionQuery.matches;
 
@@ -38,8 +40,29 @@
       timelinePath.style.strokeDashoffset = isReducedMotion ? '0' : String(timelinePathLength);
     }
 
+    function getScrollTop() {
+      return scrollEl ? scrollEl.scrollTop : (global.scrollY || 0);
+    }
+
+    function getMaxScroll() {
+      if (scrollEl) {
+        return Math.max(1, scrollEl.scrollHeight - scrollEl.clientHeight);
+      }
+      const vh = global.innerHeight || 800;
+      return Math.max(1, document.documentElement.scrollHeight - vh);
+    }
+
+    function getViewportBounds() {
+      if (scrollEl) {
+        const rect = scrollEl.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, height: Math.max(1, rect.height) };
+      }
+      const vh = global.innerHeight || 800;
+      return { top: 0, bottom: vh, height: vh };
+    }
+
     // Damped scroll interpolation for silky scrubbing without hijacking native touch scroll
-    let targetScrollY = global.scrollY || 0;
+    let targetScrollY = getScrollTop();
     let smoothScrollY = targetScrollY;
     let lastRawScrollY = targetScrollY;
     let lastVelTs = performance.now();
@@ -50,25 +73,26 @@
     }
 
     function forceRevealVisibleInViewport() {
-      const vh = global.innerHeight || 800;
+      const vp = getViewportBounds();
+      const triggerBottom = vp.bottom - Math.min(24, vp.height * 0.04);
       for (let i = 0; i < revealEls.length; i++) {
         const el = revealEls[i];
         if (el.classList.contains('is-visible')) continue;
         const rect = el.getBoundingClientRect();
-        // Anti-stuck guarantee: any element entering or already scrolled above 95% viewport reveals
-        if (rect.top <= vh * 0.95) {
+        // Anti-stuck guarantee: any element entering or already scrolled above viewport reveals
+        if (rect.top <= triggerBottom) {
           el.classList.add('is-visible');
         }
       }
     }
 
     function updateScrubbedFrame() {
-      const vh = global.innerHeight || 800;
-      const docHeight = Math.max(1, document.documentElement.scrollHeight - vh);
+      const vp = getViewportBounds();
+      const maxScroll = getMaxScroll();
 
       // 1. Top Scroll Progress Indicator
       if (progressBar) {
-        const ratio = clamp01(smoothScrollY / docHeight);
+        const ratio = clamp01(smoothScrollY / maxScroll);
         progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
 
@@ -91,26 +115,24 @@
       for (let i = 0; i < zoomImgs.length; i++) {
         const img = zoomImgs[i];
         const rect = img.getBoundingClientRect();
-        if (rect.bottom < -120 || rect.top > vh + 120) continue;
-        // 0 when entering bottom, 1 when reaching upper-middle
-        const progress = clamp01((vh - rect.top) / (vh * 0.85 + rect.height));
+        if (rect.bottom < vp.top - 120 || rect.top > vp.bottom + 120) continue;
+        const progress = clamp01((vp.bottom - rect.top) / (vp.height * 0.85 + rect.height));
         const scale = 1.08 - progress * 0.08;
         img.style.transform = `scale(${scale.toFixed(4)}) translate3d(0, 0, 0)`;
       }
 
-      // 4. Progressive Love Story Line Drawing
+      // 4. Progressive Love Story Line Drawing (draws to 100% when #kisah snaps into view)
       if (timelineList && timelinePath && timelinePathLength > 0) {
         const rect = timelineList.getBoundingClientRect();
-        const startTrigger = vh * 0.78;
-        const drawProgress = clamp01((startTrigger - rect.top) / Math.max(1, rect.height * 0.92));
-        const dashOffset = timelinePathLength * (1 - drawProgress);
+        const visibleRatio = clamp01((vp.bottom - rect.top) / Math.max(1, rect.height * 0.9));
+        const dashOffset = timelinePathLength * (1 - visibleRatio);
         timelinePath.style.strokeDashoffset = dashOffset.toFixed(1);
       }
     }
 
     function loop() {
       const diff = targetScrollY - smoothScrollY;
-      smoothScrollY += diff * 0.14;
+      smoothScrollY += diff * 0.16;
       updateScrubbedFrame();
 
       if (Math.abs(diff) > 0.35) {
@@ -129,11 +151,12 @@
       }
     }
 
-    global.addEventListener(
+    const scrollTarget = scrollEl || global;
+    scrollTarget.addEventListener(
       'scroll',
       () => {
         const now = performance.now();
-        const rawY = global.scrollY || 0;
+        const rawY = getScrollTop();
         const dt = Math.max(8, now - lastVelTs);
         const vel = (rawY - lastRawScrollY) / dt; // px per ms
         lastRawScrollY = rawY;
@@ -161,7 +184,7 @@
             }
           });
         },
-        { threshold: 0.06, rootMargin: '0px 0px -16px 0px' }
+        { root: scrollEl || null, threshold: 0.05, rootMargin: '0px 0px -8px 0px' }
       );
       revealEls.forEach((el) => revealObserver.observe(el));
     } else {
@@ -187,12 +210,11 @@
 
     return {
       onCoverOpened: () => {
-        targetScrollY = global.scrollY || 0;
+        targetScrollY = getScrollTop();
         smoothScrollY = targetScrollY;
         forceRevealVisibleInViewport();
         updateScrubbedFrame();
-        // Safety fallback so hero elements never remain hidden after curtain lifts
-        setTimeout(forceRevealVisibleInViewport, 650);
+        setTimeout(forceRevealVisibleInViewport, 500);
       }
     };
   }

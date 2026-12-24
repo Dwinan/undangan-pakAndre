@@ -29,12 +29,20 @@
     let activeDoveAnimations = 0;
     let scrollWindVelocity = 0;
 
+    // Preload watercolor atmospheric sprites (falling petals, leaves & flying doves)
+    const petalSprite = new Image();
+    petalSprite.src = 'assets/images/florals/petal-cream.webp';
+    const leafSprite = new Image();
+    leafSprite.src = 'assets/images/florals/leaf-sage.webp';
+    const dovePreload = new Image();
+    dovePreload.src = 'assets/images/florals/dove-flying.webp';
+
     // ---------- 1. Canvas Botanical Petals & Gold Dust ----------
     const PALETTE = {
-      leafGold: 'rgba(166, 137, 91,',   // Champagne Gold
-      leafBronze: 'rgba(125, 99, 58,',  // Antique Bronze
-      petalIvory: 'rgba(235, 224, 206,', // Warm Ivory Petal
-      dustBright: 'rgba(199, 175, 130,'  // Bright Gold Dust
+      leafGold: 'rgba(194, 164, 107,',   // Soft Gold
+      leafBlue: 'rgba(91, 124, 168,',    // Dusty Blue Leaf
+      petalIvory: 'rgba(246, 243, 236,', // Melati Cream Petal
+      dustBright: 'rgba(223, 198, 144,'  // Luminous Gold Dust
     };
 
     function createParticle(startAbove) {
@@ -72,7 +80,7 @@
               ? PALETTE.petalIvory
               : Math.random() < 0.5
                 ? PALETTE.leafGold
-                : PALETTE.leafBronze
+                : PALETTE.leafBlue
       };
     }
 
@@ -124,10 +132,20 @@
         return;
       }
 
-      // Soft Depth-of-Field halo for far/foreground botanical elements without costly CSS blur
+      // Soft Depth-of-Field flutter for botanical sprites
       const tumble = 0.38 + 0.62 * Math.abs(Math.cos(p.tumblePhase));
       ctx.rotate(p.rot);
       ctx.scale(1, tumble);
+
+      const sprite = p.kind === 'leaf' ? leafSprite : petalSprite;
+      if (sprite.complete && sprite.naturalWidth > 0) {
+        const drawW = p.size * 3.1;
+        const drawH = drawW * (sprite.naturalHeight / sprite.naturalWidth);
+        ctx.globalAlpha = Math.min(1, p.opacity * (p.depth < 0.5 ? 0.72 : 1.05));
+        ctx.drawImage(sprite, -drawW / 2, -drawH / 2, drawW, drawH);
+        ctx.restore();
+        return;
+      }
 
       const alpha = p.opacity;
       if (p.depth < 0.5) {
@@ -154,7 +172,7 @@
 
       // Subtle central leaf rib for foreground clarity
       if (p.depth > 0.85 && p.kind === 'leaf') {
-        ctx.strokeStyle = `rgba(247, 244, 239, ${(alpha * 0.45).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(246, 243, 236, ${(alpha * 0.45).toFixed(3)})`;
         ctx.lineWidth = 0.6;
         ctx.beginPath();
         ctx.moveTo(-s * 0.8, 0);
@@ -220,17 +238,7 @@
       const wrapper = document.createElement('div');
       wrapper.className = 'dove-flight-unit';
       wrapper.style.opacity = '0';
-      wrapper.innerHTML = `
-        <svg viewBox="0 0 64 40" width="${Math.round(52 * scale)}" height="${Math.round(32 * scale)}" fill="none" aria-hidden="true">
-          <g class="dove-wing-back">
-            <path d="M31 20 C24 9, 13 4, 4 7 C11 12, 18 16, 26 21 Z" fill="rgba(199, 175, 130, 0.78)" stroke="rgba(166, 137, 91, 0.65)" stroke-width="0.7" />
-          </g>
-          <path d="M18 22 C24 19, 34 18, 43 21 C47 22, 51 21, 55 19 C52 23, 47 25, 42 25 C34 26, 25 26, 15 29 C11 30, 7 31, 4 29 C9 26, 13 24, 18 22 Z" fill="rgba(247, 244, 239, 0.94)" stroke="rgba(166, 137, 91, 0.72)" stroke-width="0.95" />
-          <g class="dove-wing-front">
-            <path d="M33 21 C27 7, 17 1, 7 2 C15 9, 21 15, 28 22 Z" fill="rgba(247, 244, 239, 0.96)" stroke="rgba(166, 137, 91, 0.72)" stroke-width="0.95" />
-          </g>
-        </svg>
-      `;
+      wrapper.innerHTML = `<img src="assets/images/florals/dove-flying.webp" alt="" aria-hidden="true" draggable="false" class="dove-sprite pointer-events-none select-none" style="width: ${Math.round(78 * scale)}px; height: auto;" />`;
       wrapper.dataset.maxOpacity = String(opacity);
       return wrapper;
     }
@@ -268,16 +276,18 @@
           return;
         }
         const rawT = Math.min(1, (now - startAt) / duration);
-        // Gentle S-curve pacing
-        const t = rawT < 0.5 ? 2 * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
+        // Steady, serene gliding pace blended gently with soft ease-in-out
+        const easeInOut = rawT < 0.5 ? 2 * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
+        const t = rawT * 0.7 + easeInOut * 0.3;
         const pos = evalBezier(t, flightSpec.p0, flightSpec.p1, flightSpec.p2, flightSpec.p3);
+        const floatY = Math.sin(rawT * Math.PI * 3.5 + (flightSpec.phase || 0)) * 12;
 
         // Smooth fade in & fade out near edges
         const edgeFade =
-          rawT < 0.12 ? rawT / 0.12 : rawT > 0.85 ? (1 - rawT) / 0.15 : 1;
+          rawT < 0.18 ? rawT / 0.18 : rawT > 0.8 ? (1 - rawT) / 0.2 : 1;
         const maxOp = parseFloat(doveEl.dataset.maxOpacity || '0.7');
         doveEl.style.opacity = String((maxOp * edgeFade).toFixed(3));
-        doveEl.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px, 0) rotate(${(pos.angleDeg * 0.45).toFixed(2)}deg)`;
+        doveEl.style.transform = `translate3d(${pos.x.toFixed(1)}px, ${(pos.y + floatY).toFixed(1)}px, 0) rotate(${(pos.angleDeg * 0.22).toFixed(2)}deg)`;
 
         if (rawT < 1) {
           requestAnimationFrame(step);
@@ -296,49 +306,56 @@
       const h = global.innerHeight;
       const isDesktop = w >= 1024;
       // On desktop split-screen, sweep smoothly from left photo field across right folio
-      const startX = isDesktop ? w * 0.12 : -70;
-      const endX = w + 80;
-      const baseY = isGrandEntrance ? h * 0.72 : h * (0.45 + Math.random() * 0.25);
+      const startX = isDesktop ? w * 0.12 : -90;
+      const endX = w + 100;
+      const baseY = isGrandEntrance ? h * 0.52 : h * (0.28 + Math.random() * 0.32);
 
-      const flights = [
+      const allFlights = [
         {
           scale: isDesktop ? 1.05 : 0.85,
-          opacity: 0.76,
-          duration: isGrandEntrance ? 6800 : 7800,
+          opacity: 0.88,
+          duration: isGrandEntrance ? 16500 : 18500,
+          delay: 0,
+          phase: 0,
           p0: { x: startX, y: baseY },
-          p1: { x: w * 0.38, y: baseY - h * 0.28 },
-          p2: { x: w * 0.68, y: baseY - h * 0.42 },
-          p3: { x: endX, y: Math.max(40, baseY - h * 0.56) }
+          p1: { x: w * 0.34, y: baseY - h * 0.08 },
+          p2: { x: w * 0.68, y: baseY - h * 0.16 },
+          p3: { x: endX, y: Math.max(40, baseY - h * 0.22) }
         },
         {
           scale: isDesktop ? 0.86 : 0.72,
-          opacity: 0.62,
-          duration: isGrandEntrance ? 7300 : 8200,
-          p0: { x: startX - 40, y: baseY + 42 },
-          p1: { x: w * 0.34, y: baseY - h * 0.18 },
-          p2: { x: w * 0.66, y: baseY - h * 0.34 },
-          p3: { x: endX, y: Math.max(65, baseY - h * 0.48) }
+          opacity: 0.74,
+          duration: isGrandEntrance ? 19000 : 20500,
+          delay: 2600,
+          phase: 1.7,
+          p0: { x: startX - 40, y: baseY + 46 },
+          p1: { x: w * 0.32, y: baseY - h * 0.04 },
+          p2: { x: w * 0.66, y: baseY - h * 0.12 },
+          p3: { x: endX, y: Math.max(65, baseY - h * 0.18) }
         },
         {
-          scale: isDesktop ? 0.7 : 0.58,
-          opacity: 0.46,
-          duration: isGrandEntrance ? 7700 : 8600,
-          p0: { x: startX - 70, y: baseY + 75 },
-          p1: { x: w * 0.32, y: baseY - h * 0.14 },
-          p2: { x: w * 0.64, y: baseY - h * 0.28 },
-          p3: { x: endX, y: Math.max(95, baseY - h * 0.42) }
+          scale: 0.7,
+          opacity: 0.58,
+          duration: isGrandEntrance ? 21000 : 22000,
+          delay: 5400,
+          phase: 3.2,
+          p0: { x: startX - 70, y: baseY + 84 },
+          p1: { x: w * 0.3, y: baseY - h * 0.02 },
+          p2: { x: w * 0.64, y: baseY - h * 0.09 },
+          p3: { x: endX, y: Math.max(95, baseY - h * 0.14) }
         }
       ];
 
-      flights.forEach((spec, idx) => {
-        launchSingleDove(spec, idx * 420);
+      const flights = isDesktop ? allFlights : allFlights.slice(0, 2);
+      flights.forEach((spec) => {
+        launchSingleDove(spec, spec.delay);
       });
     }
 
     function scheduleDoveCycle() {
       clearTimeout(doveLoopTimer);
       if (isReducedMotion || !hasEntered) return;
-      const nextDelay = 26000 + Math.random() * 8000;
+      const nextDelay = 24000 + Math.random() * 8000;
       doveLoopTimer = setTimeout(() => {
         if (!document.hidden && !isReducedMotion) {
           triggerSoaringDoves(false);
