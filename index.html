@@ -1028,7 +1028,70 @@
       </div>
     </section>
 
-    <!-- SLIDE 8: FORMULIR RSVP (ROYAL NAVY) -->
+    <!-- SLIDE 8: TANDA KASIH -->
+    <section id="hadiah" class="snap-slide bg-porcelain text-ink">
+      <div class="floral-layer top-0 left-0 -translate-x-[34%] -translate-y-[26%]" aria-hidden="true">
+        <div class="floral-bloom" style="--bloom-x: -36px; --bloom-y: -36px;">
+          <div class="-scale-y-100">
+            <img src="assets/images/florals/flower-blue-spray.webp" alt="" aria-hidden="true" draggable="false" class="floral-sway-primary pointer-events-none w-36 sm:w-44 h-auto" />
+          </div>
+          <div class="pointer-events-none absolute -top-2 -left-2 w-28 sm:w-32 rotate-[135deg]">
+            <img src="assets/images/florals/flower-cream-blossom.webp" alt="" aria-hidden="true" draggable="false" class="floral-sway-secondary pointer-events-none w-full h-auto" />
+          </div>
+        </div>
+      </div>
+      <div class="floral-layer bottom-0 right-0 translate-x-[34%] translate-y-[22%]" aria-hidden="true">
+        <div class="floral-bloom" style="--bloom-x: 36px; --bloom-y: 36px;">
+          <div class="-scale-x-100">
+            <img src="assets/images/florals/flower-blue-spray.webp" alt="" aria-hidden="true" draggable="false" class="floral-sway-primary pointer-events-none w-36 sm:w-44 h-auto" />
+          </div>
+          <img src="assets/images/florals/flower-rose-cluster.webp" alt="" aria-hidden="true" draggable="false" class="floral-sway-secondary pointer-events-none absolute top-2 left-0 w-24 sm:w-28 h-auto" />
+        </div>
+      </div>
+
+      <div class="slide-inner px-6 sm:px-10 pt-10 text-center">
+        <div class="max-w-md mx-auto w-full">
+          <div class="reveal-item">
+            <h2 class="font-serif text-3xl sm:text-[2.5rem] font-normal tracking-[-0.02em] text-ink leading-[1.1]">
+              Tanda Kasih
+            </h2>
+            <p class="mt-3 font-sans text-sm text-slate leading-relaxed max-w-sm mx-auto">
+              Doa restu Bapak, Ibu, serta Saudara/i merupakan karunia yang paling bermakna bagi kami. Apabila berkenan menyampaikan tanda kasih, informasi rekening tersedia di bawah ini.
+            </p>
+
+            <button
+              id="gift-toggle-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="gift-accordion-panel"
+              class="mt-6 inline-flex items-center justify-center gap-3 min-h-[48px] px-7 py-3 border border-gold/65 text-ink font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.22em] transition-colors duration-500 ease-editorial hover:bg-navy hover:text-cream hover:border-navy"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                <rect width="20" height="5" x="2" y="7"></rect>
+                <line x1="12" x2="12" y1="22" y2="7"></line>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+              </svg>
+              <span id="gift-toggle-label">Buka Amplop Digital</span>
+              <svg id="gift-chevron" class="w-4 h-4 shrink-0 transition-transform duration-700 ease-editorial" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div id="gift-accordion-panel" class="accordion-panel mt-5 text-left" data-open="false" aria-hidden="true">
+            <div class="accordion-inner">
+              <div id="gift-accounts-list" class="divide-y divide-gold/30 border-y border-gold/30">
+                <!-- Populated from CONFIG.gifts -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: FORMULIR RSVP (ROYAL NAVY) -->
     <section id="rsvp" class="snap-slide section-navy bg-navy text-cream">
       <div class="floral-layer top-0 right-0 translate-x-[38%] -translate-y-[28%]" aria-hidden="true">
         <div class="floral-bloom" style="--bloom-x: 36px; --bloom-y: -36px;">
@@ -1145,7 +1208,7 @@
       </div>
     </section>
 
-    <!-- SLIDE 9: BUKU TAMU (ROYAL NAVY) -->
+    <!-- SLIDE 10: BUKU TAMU (ROYAL NAVY) -->
     <section id="buku-tamu" class="snap-slide section-navy bg-navy-deep text-cream">
       <div class="floral-layer bottom-0 right-0 translate-x-[38%] translate-y-[24%]" aria-hidden="true">
         <div class="floral-bloom" style="--bloom-x: 36px; --bloom-y: 36px;">
@@ -1185,8 +1248,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 10: TANDA KASIH & PENUTUP -->
-    <section id="hadiah" class="snap-slide bg-porcelain text-ink">
+    <!-- SLIDE 11: PENUTUP & COLOPHON -->
+    <footer id="penutup" class="snap-slide bg-porcelain text-ink">
       <div class="floral-layer top-0 left-0 -translate-x-[34%] -translate-y-[26%]" aria-hidden="true">
         <div class="floral-bloom" style="--bloom-x: -36px; --bloom-y: -36px;">
           <div class="-scale-y-100">
@@ -1207,69 +1270,29 @@
       </div>
 
       <div class="slide-inner px-6 sm:px-10 pt-10 text-center">
-        <div class="max-w-md mx-auto w-full">
-          <div class="reveal-item">
-            <h2 class="font-serif text-3xl sm:text-[2.5rem] font-normal tracking-[-0.02em] text-ink leading-[1.1]">
-              Tanda Kasih
-            </h2>
-            <p class="mt-3 font-sans text-sm text-slate leading-relaxed max-w-sm mx-auto">
-              Doa restu Bapak, Ibu, serta Saudara/i merupakan karunia yang paling bermakna bagi kami. Apabila berkenan menyampaikan tanda kasih, informasi rekening tersedia di bawah ini.
-            </p>
-
-            <button
-              id="gift-toggle-btn"
-              type="button"
-              aria-expanded="false"
-              aria-controls="gift-accordion-panel"
-              class="mt-6 inline-flex items-center justify-center gap-3 min-h-[48px] px-7 py-3 border border-gold/65 text-ink font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.22em] transition-colors duration-500 ease-editorial hover:bg-navy hover:text-cream hover:border-navy"
-            >
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="20 12 20 22 4 22 4 12"></polyline>
-                <rect width="20" height="5" x="2" y="7"></rect>
-                <line x1="12" x2="12" y1="22" y2="7"></line>
-                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
-                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
-              </svg>
-              <span id="gift-toggle-label">Buka Amplop Digital</span>
-              <svg id="gift-chevron" class="w-4 h-4 shrink-0 transition-transform duration-700 ease-editorial" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
+        <div class="max-w-md mx-auto w-full reveal-item">
+          <div class="flex items-center justify-center gap-3 text-gold mb-4" aria-hidden="true">
+            <span class="h-px w-8 bg-gold/40"></span>
+            <svg class="w-5 h-6" viewBox="0 0 40 52" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round">
+              <path d="M20 3 C25 14, 34 24, 36 39 L4 39 C6 24, 15 14, 20 3 Z"/>
+              <path d="M12 39 L20 20 L28 39"/>
+              <line x1="20" y1="3" x2="20" y2="47"/>
+            </svg>
+            <span class="h-px w-8 bg-gold/40"></span>
           </div>
-
-          <div id="gift-accordion-panel" class="accordion-panel mt-5 text-left" data-open="false" aria-hidden="true">
-            <div class="accordion-inner">
-              <div id="gift-accounts-list" class="divide-y divide-gold/30 border-y border-gold/30">
-                <!-- Populated from CONFIG.gifts -->
-              </div>
-            </div>
-          </div>
-
-          <!-- Compact Colophon Footer -->
-          <footer class="mt-8 pt-6 border-t border-gold/25">
-            <div class="flex items-center justify-center gap-3 text-gold mb-3" aria-hidden="true">
-              <span class="h-px w-8 bg-gold/40"></span>
-              <svg class="w-4 h-5" viewBox="0 0 40 52" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round">
-                <path d="M20 3 C25 14, 34 24, 36 39 L4 39 C6 24, 15 14, 20 3 Z"/>
-                <path d="M12 39 L20 20 L28 39"/>
-                <line x1="20" y1="3" x2="20" y2="47"/>
-              </svg>
-              <span class="h-px w-8 bg-gold/40"></span>
-            </div>
-            <p data-bind="monogram" class="font-script text-4xl text-royal leading-none">S &amp; B</p>
-            <p class="mt-3 font-serif italic text-lg text-ink leading-snug">
-              Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberi doa restu.
-            </p>
-            <p data-bind="couple-short" class="mt-3 font-sans text-[10px] uppercase tracking-[0.24em] text-slate">
-              Sekar &amp; Bima
-            </p>
-            <p class="mt-3 font-sans text-[10px] text-slate/90">
-              Fotografi templat via <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-gold/45 hover:text-ink">Unsplash</a>. Data &amp; foto siap diganti.
-            </p>
-          </footer>
+          <p data-bind="monogram" class="font-script text-5xl text-royal leading-none">S &amp; B</p>
+          <p class="mt-4 font-serif italic text-xl text-ink leading-relaxed">
+            Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberi doa restu.
+          </p>
+          <p data-bind="couple-short" class="mt-4 font-sans text-[11px] uppercase tracking-[0.24em] text-slate">
+            Sekar &amp; Bima
+          </p>
+          <p class="mt-6 font-sans text-[10px] text-slate/90">
+            Fotografi templat via <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-gold/45 hover:text-ink">Unsplash</a>. Data &amp; foto siap diganti.
+          </p>
         </div>
       </div>
-    </section>
+    </footer>
   </main>
 
   <!-- =========================================================
@@ -1301,8 +1324,8 @@
       <a href="#mempelai" data-nav-target="mempelai" class="nav-pill inline-flex items-center min-h-[44px] px-2.5 sm:px-3 font-sans text-[10px] uppercase tracking-[0.15em] text-mist-light transition-colors duration-500 hover:text-cream border-b border-transparent">Mempelai</a>
       <a href="#acara" data-nav-target="acara" class="nav-pill inline-flex items-center min-h-[44px] px-2.5 sm:px-3 font-sans text-[10px] uppercase tracking-[0.15em] text-mist-light transition-colors duration-500 hover:text-cream border-b border-transparent">Acara</a>
       <a href="#galeri" data-nav-target="galeri" class="nav-pill inline-flex items-center min-h-[44px] px-2.5 sm:px-3 font-sans text-[10px] uppercase tracking-[0.15em] text-mist-light transition-colors duration-500 hover:text-cream border-b border-transparent">Galeri</a>
-      <a href="#rsvp" data-nav-target="rsvp" class="nav-pill inline-flex items-center min-h-[44px] px-2.5 sm:px-3 font-sans text-[10px] uppercase tracking-[0.15em] text-mist-light transition-colors duration-500 hover:text-cream border-b border-transparent">RSVP</a>
       <a href="#hadiah" data-nav-target="hadiah" class="nav-pill inline-flex items-center min-h-[44px] px-2.5 sm:px-3 font-sans text-[10px] uppercase tracking-[0.15em] text-mist-light transition-colors duration-500 hover:text-cream border-b border-transparent">Hadiah</a>
+      <a href="#rsvp" data-nav-target="rsvp" class="nav-pill inline-flex items-center min-h-[44px] px-2.5 sm:px-3 font-sans text-[10px] uppercase tracking-[0.15em] text-mist-light transition-colors duration-500 hover:text-cream border-b border-transparent">RSVP</a>
     </nav>
   </div>
 
