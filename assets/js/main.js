@@ -3,7 +3,7 @@
 
   const CONFIG = window.INVITATION_CONFIG;
 
-  const STORAGE_KEY = 'undangan_sekar_bima_wishes_v1';
+  const STORAGE_KEY = 'undangan_dwi_andre_wishes_v1';
   let toastTimer = null;
   let currentLightboxIdx = 0;
   let lastFocusedBeforeModal = null;
@@ -47,8 +47,17 @@
       });
     });
 
-    document.getElementById('bride-ig-link').href = CONFIG.bride.igUrl;
-    document.getElementById('groom-ig-link').href = CONFIG.groom.igUrl;
+    const brideIgLink = document.getElementById('bride-ig-link');
+    const hasBrideIg = Boolean(CONFIG.bride.igHandle);
+    brideIgLink.classList.toggle('hidden', !hasBrideIg);
+    brideIgLink.classList.toggle('inline-flex', hasBrideIg);
+    if (hasBrideIg && CONFIG.bride.igUrl) brideIgLink.href = CONFIG.bride.igUrl;
+
+    const groomIgLink = document.getElementById('groom-ig-link');
+    const hasGroomIg = Boolean(CONFIG.groom.igHandle);
+    groomIgLink.classList.toggle('hidden', !hasGroomIg);
+    groomIgLink.classList.toggle('inline-flex', hasGroomIg);
+    if (hasGroomIg && CONFIG.groom.igUrl) groomIgLink.href = CONFIG.groom.igUrl;
     document.getElementById('akad-maps-link').href = CONFIG.events.akad.mapsUrl;
     document.getElementById('resepsi-maps-link').href = CONFIG.events.resepsi.mapsUrl;
 
@@ -238,10 +247,10 @@
     const icsLines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Undangan Digital//SekarBima//ID',
+      'PRODID:-//Undangan Digital//DwiAndre//ID',
       'CALSCALE:GREGORIAN',
       'BEGIN:VEVENT',
-      `UID:${evtKey}-${Date.now()}@sekarbima.example`,
+      `UID:${evtKey}-${Date.now()}@dwiandre.example`,
       `DTSTAMP:${toUTCStamp(new Date().toISOString())}`,
       `DTSTART:${toUTCStamp(evt.startISO)}`,
       `DTEND:${toUTCStamp(evt.endISO)}`,
@@ -256,12 +265,12 @@
     const href = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = href;
-    a.download = `${evtKey}-sekar-bima.ics`;
+    a.download = `${evtKey}-dwi-andre.ics`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(href), 1500);
-    showToast(`Kalender ${evtKey === 'akad' ? 'Akad Nikah' : 'Resepsi'} diunduh`);
+    showToast(`Kalender ${evtKey === 'akad' ? 'Akad Nikah & Resepsi' : 'Unduh Mantu'} diunduh`);
   }
 
   document.querySelectorAll('[data-ics-event]').forEach((btn) => {
