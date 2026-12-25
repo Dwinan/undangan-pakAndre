@@ -11,42 +11,42 @@ window.INVITATION_CONFIG = {
     groom: 'assets/images/client/groom.jpg',
     puisi: 'assets/images/client/puisi.jpeg'
   },
-  monogram: 'S & B',
-  coupleShort: 'Sekar & Bima',
-  eventDateSummary: 'Sabtu, 24 April 2027 · Yogyakarta',
-  eventDateFull: 'Sabtu, 24 April 2027 · Pendopo Ndalem Suryoputran, Yogyakarta',
-  countdownTargetISO: '2027-04-24T08:00:00+07:00',
+  monogram: 'D & A',
+  coupleShort: 'Dwi & Andre',
+  eventDateSummary: 'Jumat, 19 Maret 2027 · Lampung Selatan',
+  eventDateFull: 'Jumat, 19 Maret 2027 · Natar, Lampung Selatan',
+  countdownTargetISO: '2027-03-19T08:00:00+07:00',
   musicUrl: 'assets/audio/backsound.mp3',
   bride: {
-    fullname: 'Sekar Ayu Larasati, S.Ars.',
-    parents: 'Putri pertama dari Bpk. H. Suryo Wibowo & Ibu Hj. Ratna Dewi Puspitasari',
-    igHandle: '@sekarlarasati',
-    igUrl: 'https://www.instagram.com/'
+    fullname: 'Dwi Ratna Dewati',
+    parents: 'Putri Kedua dari Bapak Pono dan Ibu Andriani',
+    igHandle: '',
+    igUrl: ''
   },
   groom: {
-    fullname: 'Raden Bima Pradipta, S.T.',
-    parents: 'Putra kedua dari Bpk. Drs. Hartono Pradipta & Ibu Endang Lestari',
-    igHandle: '@bimapradipta',
-    igUrl: 'https://www.instagram.com/'
+    fullname: 'Andre Kurnianto',
+    parents: 'Putra Kedua dari Bapak Slamet Rahayu (Alm) dan Ibu Supamrih',
+    igHandle: '',
+    igUrl: ''
   },
   events: {
     akad: {
-      title: 'Akad Nikah Sekar & Bima',
-      datetimeText: 'Sabtu, 24 April 2027 · 08.00 - 10.00 WIB',
-      startISO: '2027-04-24T08:00:00+07:00',
-      endISO: '2027-04-24T10:00:00+07:00',
-      venue: 'Masjid Gedhe Kauman',
-      address: 'Jl. Alun-Alun Barat, Ngupasan, Gondomanan, Yogyakarta',
-      mapsUrl: 'https://maps.google.com/?q=Masjid+Gedhe+Kauman+Yogyakarta'
+      title: 'Akad Nikah & Resepsi Dwi & Andre',
+      datetimeText: 'Jumat, 19 Maret 2027',
+      startISO: '2027-03-19T08:00:00+07:00',
+      endISO: '2027-03-19T14:00:00+07:00',
+      venue: 'Jl. Tempel, Sindang Sari, Natar',
+      address: 'Kec. Natar, Kab. Lampung Selatan',
+      mapsUrl: 'https://maps.app.goo.gl/6xQrWWhvF6WMn3ZF9'
     },
     resepsi: {
-      title: 'Resepsi Pernikahan Sekar & Bima',
-      datetimeText: 'Sabtu, 24 April 2027 · 11.30 - 14.30 WIB',
-      startISO: '2027-04-24T11:30:00+07:00',
-      endISO: '2027-04-24T14:30:00+07:00',
-      venue: 'Pendopo Ndalem Suryoputran',
-      address: 'Jl. Suryoputran No. 18, Panembahan, Kraton, Yogyakarta',
-      mapsUrl: 'https://maps.google.com/?q=Ndalem+Suryoputran+Yogyakarta'
+      title: 'Unduh Mantu Dwi & Andre',
+      datetimeText: 'Minggu, 21 Maret 2027',
+      startISO: '2027-03-21T08:00:00+07:00',
+      endISO: '2027-03-21T14:00:00+07:00',
+      venue: 'Dusun II, RT/RW: 10/04, Desa Tegal Ombo',
+      address: 'Kec. Way Bungur, Kab. Lampung Timur',
+      mapsUrl: 'https://maps.app.goo.gl/1AmEoe8szaiL1p9B8'
     }
   },
   gallery: [
