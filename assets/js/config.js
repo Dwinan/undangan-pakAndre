@@ -24,7 +24,7 @@ window.INVITATION_CONFIG = {
     igUrl: ''
   },
   groom: {
-    fullname: 'Andre Kurnianto',
+    fullname: 'Andre Kurnianto, S.Pd., Gr.',
     parents: 'Putra Kedua dari Bapak Slamet Rahayu (Alm) dan Ibu Supamrih',
     igHandle: '',
     igUrl: ''
@@ -35,8 +35,8 @@ window.INVITATION_CONFIG = {
       datetimeText: 'Jumat, 19 Maret 2027',
       startISO: '2027-03-19T08:00:00+07:00',
       endISO: '2027-03-19T14:00:00+07:00',
-      venue: 'Jl. Tempel, Sindang Sari, Natar',
-      address: 'Kec. Natar, Kab. Lampung Selatan',
+      venue: '',
+      address: 'Dusun II Sindang Sari Natar(kmp.tempel) Rt. 006 Rw. 003, Kec. Natar, Kab. Lampung Selatan',
       mapsUrl: 'https://maps.app.goo.gl/6xQrWWhvF6WMn3ZF9'
     },
     resepsi: {
@@ -44,8 +44,8 @@ window.INVITATION_CONFIG = {
       datetimeText: 'Minggu, 21 Maret 2027',
       startISO: '2027-03-21T08:00:00+07:00',
       endISO: '2027-03-21T14:00:00+07:00',
-      venue: 'Dusun II, RT/RW: 10/04, Desa Tegal Ombo',
-      address: 'Kec. Way Bungur, Kab. Lampung Timur',
+      venue: '',
+      address: 'Dusun II, RT/RW:10/04, Desa Tegal Ombo, Kec. Way Bungur, Kab. Lampung Timur',
       mapsUrl: 'https://maps.app.goo.gl/1AmEoe8szaiL1p9B8'
     }
   },
@@ -89,14 +89,19 @@ window.INVITATION_CONFIG = {
   ],
   gifts: [
     {
-      bank: 'Bank BCA',
-      accountNumber: '0374 8819 20',
-      accountHolder: 'a.n. Sekar Ayu Larasati (Contoh Rekening)'
+      bank: 'Bank Lampung',
+      accountNumber: '4030301112195',
+      accountHolder: 'a.n. Andre Kurnianto'
     },
     {
-      bank: 'Bank Mandiri',
-      accountNumber: '137 0019 4820 1',
-      accountHolder: 'a.n. Raden Bima Pradipta (Contoh Rekening)'
+      bank: 'Dana',
+      accountNumber: '085274873825',
+      accountHolder: 'a.n. Andre Kurnianto'
+    },
+    {
+      bank: 'Dana',
+      accountNumber: '08972943232',
+      accountHolder: 'a.n. Dwi Ratna'
     }
   ],
   sampleWishes: [
