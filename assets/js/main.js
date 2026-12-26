@@ -236,7 +236,7 @@
     url.searchParams.set('action', 'TEMPLATE');
     url.searchParams.set('text', evt.title);
     url.searchParams.set('dates', dates);
-    url.searchParams.set('location', `${evt.venue}, ${evt.address}`);
+    url.searchParams.set('location', [evt.venue, evt.address].filter(Boolean).join(', '));
     url.searchParams.set('details', `Undangan pernikahan ${CONFIG.coupleShort}.`);
     return url.toString();
   }
@@ -255,7 +255,7 @@
       `DTSTART:${toUTCStamp(evt.startISO)}`,
       `DTEND:${toUTCStamp(evt.endISO)}`,
       `SUMMARY:${evt.title}`,
-      `LOCATION:${evt.venue}, ${evt.address}`,
+      `LOCATION:${[evt.venue, evt.address].filter(Boolean).join(', ')}`,
       `DESCRIPTION:Undangan pernikahan ${CONFIG.coupleShort}.`,
       'END:VEVENT',
       'END:VCALENDAR'
