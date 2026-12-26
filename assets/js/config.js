@@ -92,16 +92,6 @@ window.INVITATION_CONFIG = {
       bank: 'Bank Lampung',
       accountNumber: '4030301112195',
       accountHolder: 'a.n. Andre Kurnianto'
-    },
-    {
-      bank: 'Dana',
-      accountNumber: '085274873825',
-      accountHolder: 'a.n. Andre Kurnianto'
-    },
-    {
-      bank: 'Dana',
-      accountNumber: '08972943232',
-      accountHolder: 'a.n. Dwi Ratna'
     }
   ],
   sampleWishes: [
